@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>our 365 days ♡</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --mint-light: #d8f3dc;
+      --sage-pastel: #b7e4c7;
+      --baby-blue: #d6eaf8;
+      --sky-pastel: #a9def9;
+      --text-teal: #2c4a52;
+      --text-muted: #54757e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-teal);
+      background: linear-gradient(135deg, #d8f3dc 0%, #d6eaf8 55%, #b7e4c7 100%);
+      background-attachment: fixed;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .font-pixel {
+      font-family: 'Silkscreen', cursive;
+    }
+
+    /* Mobile App Frame */
+    .mobile-frame {
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      max-height: 860px;
+      background: linear-gradient(180deg, #eefaf2 0%, #eaf6fc 55%, #dff3ea 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 460px) {
+      .mobile-frame {
+        height: 92dvh;
+        border-radius: 32px;
+        border: 4px solid #b7e4c7;
+        box-shadow:
+          0 22px 50px rgba(44, 74, 82, 0.16),
+          0 0 0 6px rgba(255, 255, 255, 0.65);
+      }
+    }
+
+    /* Subtle Tetris Grid Background */
+    .tetris-bg {
+      background-image:
+        linear-gradient(to right, rgba(116, 185, 206, 0.13) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(116, 185, 206, 0.13) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Tactile Pixel Button */
+    .pixel-btn {
+      font-family: 'Silkscreen', cursive;
+      border: 2px solid #8ecae6;
+      box-shadow: 0 4px 0 #8ecae6;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s ease;
+      user-select: none;
+    }
+
+    .pixel-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #8ecae6;
+    }
+
+    .pixel-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: 0 2px 0 #8ecae6;
+      transform: translateY(2px);
+    }
+
+    .pixel-btn-primary {
+      background: linear-gradient(180deg, #b7e4c7 0%, #a9def9 100%);
+      color: #2c4a52;
+      border-color: #6fb3c8;
+      box-shadow: 0 4px 0 #6fb3c8;
+    }
+
+    .pixel-btn-primary:active:not(:disabled) {
+      box-shadow: 0 1px 0 #6fb3c8;
+    }
+
+    /* Soft Glass Pixel Card */
+    .pixel-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(8px);
+      border: 3px solid #b7e4c7;
+      box-shadow:
+        0 8px 0 rgba(169, 222, 249, 0.45),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* Floating Pastel Pixel Hearts */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105%) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.55;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-15%) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -20px;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      z-index: 1;
+    }
+
+    /* Slide Fade Transition */
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-enter {
+      animation: slideFadeIn 0.3s ease-out;
+    }
+
+    /* Custom Scrollbar for Slide 7 Letter */
+    .letter-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .letter-scroll::-webkit-scrollbar-track {
+      background: #e6f5ee;
+      border-radius: 99px;
+    }
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background: #9fd5c0;
+      border-radius: 99px;
+    }
+
+    @keyframes musicBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+    .music-playing {
+      animation: musicBounce 1.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-frame tetris-bg" id="appFrame">
+    <!-- Floating Background Pixel Hearts -->
+    <div id="bgHearts" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Top Header Bar -->
+    <header class="relative z-10 px-4 pt-4 pb-2 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Minimalist Brand Title -->
+        <span class="font-pixel text-xs sm:text-[13px] text-[#2c4a52] tracking-wide">
+          our 365 days ♡
+        </span>
+
+        <!-- Music Controls: Toggle + Optional Local MP3 Picker -->
+        <div class="flex items-center gap-1.5">
+          <button
+            id="musicBtn"
+            type="button"
+            aria-label="Toggle Musik Anything You Want"
+            class="pixel-btn bg-white/90 text-[#2c4a52] px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 text-[10px]"
+          >
+            <span id="musicIcon" class="text-xs leading-none">♪</span>
+            <span id="musicLabel">OFF</span>
+          </button>
+
+          <button
+            id="uploadMp3Btn"
+            type="button"
+            title="Pilih file MP3 Anything You Want (opsional)"
+            aria-label="Pilih file MP3 lokal"
+            class="pixel-btn bg-white/90 text-[#2c4a52] px-2 py-1.5 rounded-xl text-[10px] leading-none"
+          >
+            📁
+          </button>
+          <input id="mp3Input" type="file" accept="audio/*" class="hidden" />
+        </div>
+      </div>
+
+      <!-- Subtle Slide Progress Dots (1-8) -->
+      <div id="progressDots" class="flex items-center justify-center gap-2 pt-0.5"></div>
+    </header>
+
+    <!-- Main Slide Stage -->
+    <main id="slideStage" class="relative z-10 flex-1 flex flex-col justify-center px-4 py-2 overflow-hidden">
+      <!-- Dynamic Slide Content Injected Here -->
+    </main>
+
+    <!-- Bottom Navigation Bar (ONLY Back & Next/Replay) -->
+    <footer class="relative z-10 px-4 pb-5 pt-2 flex items-center justify-between gap-3">
+      <button
+        id="backBtn"
+        type="button"
+        class="pixel-btn bg-white/90 text-[#2c4a52] px-4 py-3 rounded-2xl text-xs flex-1 flex items-center justify-center gap-2"
+      >
+        <span>◀</span>
+        <span>Back</span>
+      </button>
+
+      <button
+        id="nextBtn"
+        type="button"
+        class="pixel-btn pixel-btn-primary px-4 py-3 rounded-2xl text-xs flex-1 flex items-center justify-center gap-2"
+      >
+        <span id="nextBtnText">Next</span>
+        <span id="nextBtnIcon">▶</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. DREAMY INDIE-POP AUDIO ENGINE ("Anything You Want" - Reality Club vibe)
+          + OPTIONAL LOCAL MP3 PLAYER
+       ========================================================================= */
+    class DreamyMusicEngine {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timer = null;
+        this.step = 0;
+        this.hasAutoStarted = false;
+
+        // Optional local MP3 element
+        this.localAudio = null;
+        this.usingLocalMp3 = false;
+
+        // Warm indie-pop ballad progression: Fmaj7 -> Em7 -> Dm7 -> Cmaj7
+        // Soft swaying 6/8 / 4/4 feel with gentle electric-piano chords + bell melody
+        this.sequence = [
+          // Bar 1: Fmaj7
+          { chord: [53, 57, 60, 64], mel: 72, dur: 540 },
+          { chord: null, mel: 76, dur: 540 },
+          { chord: [53, 60, 64], mel: 74, dur: 540 },
+          { chord: null, mel: 72, dur: 540 },
+          // Bar 2: Em7
+          { chord: [52, 55, 59, 62], mel: 71, dur: 540 },
+          { chord: null, mel: 74, dur: 540 },
+          { chord: [52, 59, 62], mel: 72, dur: 540 },
+          { chord: null, mel: 67, dur: 540 },
+          // Bar 3: Dm7
+          { chord: [50, 53, 57, 60], mel: 69, dur: 540 },
+          { chord: null, mel: 72, dur: 540 },
+          { chord: [50, 57, 60], mel: 74, dur: 540 },
+          { chord: null, mel: 72, dur: 540 },
+          // Bar 4: Cmaj7
+          { chord: [48, 52, 55, 59], mel: 71, dur: 540 },
+          { chord: null, mel: 69, dur: 540 },
+          { chord: [48, 55, 59], mel: 67, dur: 810 },
+          { chord: null, mel: null, dur: 270 }
+        ];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      midiToFreq(midi) {
+        return 440 * Math.pow(2, (midi - 69) / 12);
+      }
+
+      playPadNote(midi, volume = 0.022, duration = 1.8) {
+        if (!this.ctx || !midi) return;
+        const now = this.ctx.currentTime;
+        const freq = this.midiToFreq(midi);
+
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1100, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.05);
+      }
+
+      playBellNote(midi, volume = 0.045, duration = 1.25) {
+        if (!this.ctx || !midi) return;
+        const now = this.ctx.currentTime;
+        const freq = this.midiToFreq(midi);
+
+        const osc1 = this.ctx.createOscillator();
+        const gain1 = this.ctx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        gain1.gain.setValueAtTime(0.0001, now);
+        gain1.gain.linearRampToValueAtTime(volume, now + 0.02);
+        gain1.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc1.connect(gain1);
+        gain1.connect(this.ctx.destination);
+
+        osc1.start(now);
+        osc1.stop(now + duration + 0.05);
+      }
+
+      playClickChime() {
+        this.init();
+        if (!this.ctx) return;
+        this.playBellNote(79, 0.035, 0.22);
+      }
+
+      playLandChime() {
+        if (!this.ctx || !this.isPlaying || this.usingLocalMp3) return;
+        this.playBellNote(81, 0.03, 0.35);
+      }
+
+      scheduleNext() {
+        if (!this.isPlaying || this.usingLocalMp3) return;
+        const item = this.sequence[this.step % this.sequence.length];
+        if (item.chord) {
+          item.chord.forEach((n, idx) => {
+            setTimeout(() => {
+              if (this.isPlaying && !this.usingLocalMp3) {
+                this.playPadNote(n, 0.018, 1.7);
+              }
+            }, idx * 28);
+          });
+        }
+        if (item.mel) {
+          this.playBellNote(item.mel, 0.042, 1.2);
+        }
+        this.step++;
+        this.timer = setTimeout(() => this.scheduleNext(), item.dur);
+      }
+
+      loadLocalFile(file) {
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        if (this.localAudio) {
+          this.localAudio.pause();
+          URL.revokeObjectURL(this.localAudio.src);
+        }
+        this.localAudio = new Audio(url);
+        this.localAudio.loop = true;
+        this.localAudio.volume = 0.65;
+        this.usingLocalMp3 = true;
+
+        // Stop synth loop and play local MP3
+        if (this.timer) clearTimeout(this.timer);
+        this.isPlaying = true;
+        this.hasAutoStarted = true;
+        this.localAudio.play().catch(() => {});
+        updateMusicUI();
+      }
+
+      start() {
+        this.init();
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        if (this.usingLocalMp3 && this.localAudio) {
+          this.localAudio.play().catch(() => {});
+        } else {
+          this.scheduleNext();
+        }
+        updateMusicUI();
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.timer) clearTimeout(this.timer);
+        if (this.localAudio) this.localAudio.pause();
+        updateMusicUI();
+      }
+
+      toggle() {
+        if (this.isPlaying) this.stop();
+        else this.start();
+      }
+
+      tryAutoStart() {
+        if (!this.hasAutoStarted) {
+          this.hasAutoStarted = true;
+          this.start();
+        }
+      }
+    }
+
+    const audio = new DreamyMusicEngine();
+
+    /* =========================================================================
+       2. PIXEL ART GRID HELPERS
+       ========================================================================= */
+    function createGrid(cols, rows) {
+      return Array.from({ length: rows }, () => Array(cols).fill(null));
+    }
+
+    function setPx(grid, x, y, color) {
+      const rx = Math.round(x);
+      const ry = Math.round(y);
+      if (ry >= 0 && ry < grid.length && rx >= 0 && rx < grid[0].length) {
+        grid[ry][rx] = color;
+      }
+    }
+
+    function fillRect(grid, x, y, w, h, color) {
+      for (let j = 0; j < h; j++) {
+        for (let i = 0; i < w; i++) {
+          setPx(grid, x + i, y + j, color);
+        }
+      }
+    }
+
+    function fillCircle(grid, cx, cy, r, color) {
+      for (let y = Math.floor(cy - r); y <= Math.ceil(cy + r); y++) {
+        for (let x = Math.floor(cx - r); x <= Math.ceil(cx + r); x++) {
+          if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= r * r + 0.25) {
+            setPx(grid, x, y, color);
+          }
+        }
+      }
+    }
+
+    function drawSprite(grid, sprite, offsetX, offsetY, palette, flipX = false) {
+      const h = sprite.length;
+      const w = sprite[0].length;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const ch = sprite[y][x];
+          if (ch !== '.' && ch !== ' ' && palette[ch]) {
+            const dx = flipX ? (w - 1 - x) : x;
+            setPx(grid, offsetX + dx, offsetY + y, palette[ch]);
+          }
+        }
+      }
+    }
+
+    /* =========================================================================
+       3. HAND-CRAFTED SPRITES (CALICO CAT, WOLF, HEART)
+       ========================================================================= */
+    const CALICO_PALETTE = {
+      W: '#FFFDF7', // warm white fur
+      O: '#F4A261', // calico orange patch
+      B: '#3D312E', // dark brown/black patch
+      P: '#FFB7C5', // pink ears & blush
+      E: '#262020', // eyes
+      S: '#E6DDD6'  // soft shadow
+    };
+
+    const CALICO_SPRITE = [
+      '..O.........B..',
+      '.OPO.......BPB.',
+      '.OOOB.....BBBB.',
+      '.OOWWWWWWWWWBB.',
+      '.WWWWWWWWWWWBB.',
+      '.WWWEWWWWWEWWW.',
+      '.WWPWWWBWWWPWW.',
+      '..WWWWWWWWWWW..',
+      '...OOWWWWWWW...',
+      '..OOOWWWWWWWB..',
+      '..OOOWWWWWWWBB.',
+      '..WWWWWWWWWWBB.',
+      '..WWWWWWWWWWB..',
+      '..WWWSWWWWWSW..',
+      '...WW...WW.....'
+    ];
+
+    const WOLF_PALETTE = {
+      G: '#8E9CA8', // cute grey wolf
+      D: '#647380', // darker grey ears/outline
+      W: '#F7FAFC', // white cheeks/belly/tail tip
+      P: '#F5B8C8', // inner ear / blush
+      E: '#262020', // eyes & nose
+      S: '#B4C1CC'  // light grey
+    };
+
+    const WOLF_SPRITE = [
+      '..D.......D....',
+      '.DPD.....DPD...',
+      '.DGGD...DGGD...',
+      '.GGGGGGGGGGG...',
+      '.GGGGGGGGGGG...',
+      '.GWWEGGGEWWG...',
+      '.GWWPGGGPWWG...',
+      '..WWWWWWWWW....',
+      '...GGGGGGG....W',
+      '..GGWWWWWGG..WW',
+      '..GGWWWWWGG.GGW',
+      '..GGWWWWWGGGG..',
+      '..GGWWWWWGGG...',
+      '..GG.....GG....',
+      '..WW.....WW....'
+    ];
+
+    const HEART_SPRITE = [
+      '.RR.RR.',
+      'RRRRRRR',
+      'RRRRRRR',
+      '.RRRRR.',
+      '..RRR..',
+      '...R...'
+    ];
+
+    /* =========================================================================
+       4. SCENE BUILDERS (SLIDES 1, 2, 4, 5, 6, 8)
+       ========================================================================= */
+
+    // SLIDE 1: Calico Cat & Wolf side by side with floating hearts
+    function buildSlide1Grid() {
+      const g = createGrid(36, 26);
+      // Soft mint grass floor
+      fillRect(g, 2, 22, 32, 2, '#B7E4C7');
+      fillRect(g, 4, 24, 28, 1, '#95D5B2');
+
+      // Tiny flowers
+      setPx(g, 4, 21, '#A9DEF9');
+      setPx(g, 31, 21, '#FFF3B0');
+      setPx(g, 18, 22, '#FFB7C5');
+
+      // Calico Cat (left)
+      drawSprite(g, CALICO_SPRITE, 3, 7, CALICO_PALETTE, false);
+      setPx(g, 2, 18, '#F4A261');
+      setPx(g, 1, 17, '#F4A261');
+      setPx(g, 1, 16, '#3D312E');
+
+      // Wolf (right, facing left)
+      drawSprite(g, WOLF_SPRITE, 19, 7, WOLF_PALETTE, true);
+
+      // Floating pastel heart
+      drawSprite(g, HEART_SPRITE, 15, 2, { R: '#FF9EBB' });
+      setPx(g, 12, 3, '#A9DEF9');
+      setPx(g, 24, 3, '#A9DEF9');
+      return g;
+    }
+
+    // SLIDE 2: Telegram Logo & Treadmill
+    function buildSlide2Grid() {
+      const g = createGrid(36, 26);
+
+      // Left: Telegram Circle (Pastel Sky Blue)
+      fillCircle(g, 9, 13, 7, '#7CC6FE');
+      fillCircle(g, 9, 13, 6, '#95D5FF');
+      const plane = [
+        '.......WW',
+        '.....WWWW',
+        '...WWWWWW',
+        '.WWWW.WWW',
+        'WW..W.WW.',
+        '...WWWWW.',
+        '....W.WW.',
+        '......W..'
+      ];
+      drawSprite(g, plane, 5, 9, { W: '#FFFFFF' });
+
+      // Right: Treadmill
+      fillRect(g, 20, 19, 14, 2, '#647380');
+      fillRect(g, 21, 18, 12, 1, '#3D4E59');
+      setPx(g, 23, 18, '#9AA5B1');
+      setPx(g, 27, 18, '#9AA5B1');
+      setPx(g, 31, 18, '#9AA5B1');
+      fillRect(g, 20, 21, 2, 1, '#2C4A52');
+      fillRect(g, 32, 21, 2, 1, '#2C4A52');
+
+      for (let i = 0; i < 10; i++) {
+        setPx(g, 31 - Math.floor(i * 0.25), 18 - i, '#B4C1CC');
+        setPx(g, 32 - Math.floor(i * 0.25), 18 - i, '#8E9CA8');
+      }
+      fillRect(g, 25, 11, 5, 1, '#74C69D'); // mint handle
+      fillRect(g, 27, 6, 7, 4, '#647380');
+      fillRect(g, 28, 7, 5, 2, '#D8F3DC'); // glowing mint screen
+      setPx(g, 29, 7, '#FF8FAB');
+      setPx(g, 31, 8, '#7CC6FE');
+
+      setPx(g, 4, 4, '#A9DEF9');
+      setPx(g, 18, 6, '#B7E4C7');
+      setPx(g, 24, 4, '#A9DEF9');
+      return g;
+    }
+
+    // SLIDE 4: Chocolate Mochi Donut (Pon de Ring — 8 chewy chocolate balls in a ring)
+    function buildSlide4Grid() {
+      const g = createGrid(30, 26);
+      const cx = 14.5;
+      const cy = 12.8;
+      const ringR = 6.9;
+      const ballR = 3.15;
+
+      // Soft shadow beneath donut
+      fillCircle(g, 14.5, 22, 6, '#CCE6DB');
+
+      // 8 connected chewy mochi spheres forming Pon de Ring
+      for (let i = 0; i < 8; i++) {
+        const angle = (i / 8) * Math.PI * 2;
+        const bx = cx + Math.cos(angle) * ringR;
+        const by = cy + Math.sin(angle) * ringR;
+
+        // Deep chocolate mochi base
+        fillCircle(g, bx, by + 0.55, ballR, '#4E2A1E');
+        // Rich milk chocolate body
+        fillCircle(g, bx, by, ballR - 0.15, '#6F3D2B');
+        // Glossy chocolate glaze top
+        fillCircle(g, bx - 0.3, by - 0.45, ballR - 0.85, '#8B5038');
+        // Specular glaze shine
+        setPx(g, bx - 1.1, by - 1.1, '#D7A98C');
+        setPx(g, bx - 0.5, by - 1.3, '#F2D5C2');
+      }
+
+      // Subtle cocoa drizzle / chocolate chips
+      const accents = [
+        [14, 6, '#3B1F16'], [19, 8, '#3B1F16'], [21, 13, '#3B1F16'],
+        [19, 18, '#3B1F16'], [14, 20, '#3B1F16'], [9, 18, '#3B1F16'],
+        [7, 13, '#3B1F16'], [9, 8, '#3B1F16']
+      ];
+      accents.forEach(([x, y, c]) => setPx(g, x, y, c));
+
+      // Tiny pastel sparkles
+      setPx(g, 4, 5, '#A9DEF9');
+      setPx(g, 25, 5, '#B7E4C7');
+      setPx(g, 26, 19, '#A9DEF9');
+      return g;
+    }
+
+    // SLIDE 5: Iced Coffee Cup (left) & Pink Jersey with Cream "KIRANA" (right)
+    function buildSlide5Grid() {
+      const g = createGrid(38, 28);
+
+      // --- LEFT: Iced Coffee Cup ---
+      fillRect(g, 6, 4, 1, 5, '#74C69D'); // mint straw
+      setPx(g, 7, 3, '#74C69D');
+      fillRect(g, 3, 9, 8, 2, '#E6F4FA'); // dome lid
+      fillRect(g, 4, 8, 6, 1, '#FFFFFF');
+      fillRect(g, 3, 11, 8, 12, '#C89B7B'); // iced latte
+      fillRect(g, 4, 23, 6, 1, '#B08262');
+      fillRect(g, 4, 12, 2, 2, '#F7EFE8'); // ice cube
+      fillRect(g, 8, 13, 2, 2, '#F7EFE8'); // ice cube
+      fillRect(g, 3, 16, 8, 4, '#FFF5E1'); // cream sleeve
+      fillRect(g, 6, 17, 2, 2, '#6F3D2B'); // coffee bean mark
+
+      // --- RIGHT: Pink Jersey (Back View) with Cream "KIRANA" ---
+      const pinkMain = '#F48FB1';
+      const pinkShade = '#E57399';
+      const cream = '#FFF5E1';
+
+      // Left sleeve
+      fillRect(g, 12, 7, 3, 7, pinkShade);
+      fillRect(g, 12, 13, 3, 1, cream);
+      // Right sleeve
+      fillRect(g, 36, 7, 2, 7, pinkShade);
+      fillRect(g, 36, 13, 2, 1, cream);
+
+      // Torso (cols 15..35 = 21 cols wide)
+      fillRect(g, 15, 5, 21, 19, pinkMain);
+      // Cream collar neckline
+      fillRect(g, 22, 5, 7, 1, cream);
+      fillRect(g, 23, 6, 5, 1, '#FFFFFF');
+      // Cream bottom hem trim
+      fillRect(g, 15, 23, 21, 1, cream);
+
+      // Crisp Cream "KIRANA" across upper back
+      const kiranaRows = [
+        '101.1.110..1..101..1.',
+        '110.1.101.101.111.101',
+        '101.1.110.111.101.111',
+        '101.1.101.101.101.101'
+      ];
+      for (let y = 0; y < kiranaRows.length; y++) {
+        for (let x = 0; x < kiranaRows[y].length; x++) {
+          if (kiranaRows[y][x] === '1') {
+            setPx(g, 15 + x, 10 + y, cream);
+          }
+        }
+      }
+
+      // Tiny cream heart below KIRANA
+      setPx(g, 24, 17, cream);
+      setPx(g, 26, 17, cream);
+      fillRect(g, 24, 18, 3, 1, cream);
+      setPx(g, 25, 19, cream);
+
+      return g;
+    }
+
+    // SLIDE 6: Classic Park Bench (Wooden horizontal slats + Black wrought-iron frame)
+    function buildSlide6Grid() {
+      const g = createGrid(36, 26);
+
+      // Soft pastel sky & twilight mint-blue gradient
+      fillRect(g, 0, 0, 36, 8, '#D6EAF8');
+      fillRect(g, 0, 8, 36, 8, '#E3F6EE');
+      fillRect(g, 0, 16, 36, 3, '#EEF9F4');
+
+      // Crescent moon & stars
+      setPx(g, 5, 3, '#FFFFFF');
+      setPx(g, 14, 5, '#FFFFFF');
+      setPx(g, 23, 3, '#FFFFFF');
+      fillCircle(g, 30, 4, 2, '#FFF3B0');
+      fillCircle(g, 31, 3, 1.5, '#D6EAF8');
+
+      // Pastel green park grass & bushes
+      fillRect(g, 0, 19, 36, 7, '#B7E4C7');
+      fillRect(g, 0, 22, 36, 4, '#95D5B2');
+      fillCircle(g, 4, 18, 3.5, '#74C69D');
+      fillCircle(g, 32, 18, 3.5, '#74C69D');
+
+      // Classic Outdoor Park Bench
+      const woodLight = '#B57B52';
+      const woodDark = '#8E5B3A';
+      const iron = '#2B3036';
+
+      // Backrest wooden slats
+      fillRect(g, 8, 10, 20, 2, woodLight);
+      fillRect(g, 8, 13, 20, 2, woodDark);
+      // Seat wooden slats
+      fillRect(g, 7, 16, 22, 2, woodLight);
+
+      // Black wrought-iron curved side frames, armrests, and legs
+      fillRect(g, 8, 10, 1, 11, iron);
+      fillRect(g, 7, 15, 2, 1, iron);
+      fillRect(g, 7, 18, 1, 4, iron);
+
+      fillRect(g, 27, 10, 1, 11, iron);
+      fillRect(g, 27, 15, 2, 1, iron);
+      fillRect(g, 28, 18, 1, 4, iron);
+
+      fillRect(g, 17, 10, 2, 8, iron);
+
+      // Tiny flowers on grass
+      setPx(g, 4, 22, '#FFF3B0');
+      setPx(g, 12, 23, '#A9DEF9');
+      setPx(g, 24, 23, '#FFB7C5');
+      setPx(g, 32, 22, '#FFFFFF');
+
+      return g;
+    }
+
+    // SLIDE 8: ONLY ONE (1) Wolf giving a flower to ONLY ONE (1) Calico Cat
+    function buildSlide8Grid() {
+      const g = createGrid(36, 26);
+
+      // Pastel mint grass floor
+      fillRect(g, 2, 22, 32, 2, '#B7E4C7');
+      fillRect(g, 4, 24, 28, 1, '#95D5B2');
+
+      // 1 Wolf on left (facing right)
+      drawSprite(g, WOLF_SPRITE, 2, 7, WOLF_PALETTE, false);
+
+      // 1 Calico Cat on right (facing left toward wolf)
+      drawSprite(g, CALICO_SPRITE, 19, 7, CALICO_PALETTE, true);
+      // Cute calico tail on right
+      setPx(g, 34, 18, '#F4A261');
+      setPx(g, 35, 17, '#3D312E');
+
+      // Cute Flower (Rose/Tulip) held out by the Wolf to the Calico Cat
+      // Green stem & leaf
+      setPx(g, 16, 17, '#52B788');
+      setPx(g, 17, 16, '#52B788');
+      setPx(g, 17, 15, '#52B788');
+      setPx(g, 16, 16, '#74C69D'); // leaf
+      // Rose/Tulip blossom
+      setPx(g, 17, 14, '#FF7597');
+      setPx(g, 18, 14, '#FF7597');
+      setPx(g, 17, 13, '#FF9EBB');
+      setPx(g, 18, 13, '#FF5C8A');
+
+      // Floating pastel hearts between them
+      drawSprite(g, HEART_SPRITE, 14, 1, { R: '#FF8FAB' });
+      const miniH = ['R.R', 'RRR', '.R.'];
+      drawSprite(g, miniH, 9, 4, { R: '#A9DEF9' });
+      drawSprite(g, miniH, 24, 4, { R: '#A9DEF9' });
+
+      return g;
+    }
+
+    /* =========================================================================
+       5. TETRIS-BLOCK FALLING PIXEL ART RENDERER (HTML5 CANVAS)
+       ========================================================================= */
+    class TetrisCanvasAnimator {
+      constructor(canvas, grid, options = {}) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.grid = grid;
+        this.rows = grid.length;
+        this.cols = grid[0].length;
+        this.celebrate = options.celebrate || false;
+        this.rafId = null;
+        this.blocks = [];
+        this.petals = [];
+        this.finished = false;
+        this.startTime = 0;
+
+        this.prepareBlocks();
+        this.resize();
+      }
+
+      prepareBlocks() {
+        this.blocks = [];
+        for (let r = this.rows - 1; r >= 0; r--) {
+          const rowFromBottom = (this.rows - 1) - r;
+          for (let c = 0; c < this.cols; c++) {
+            const color = this.grid[r][c];
+            if (color) {
+              const delay = rowFromBottom * 45 + (c % 5) * 20 + Math.random() * 60;
+              const duration = 350 + Math.random() * 130;
+              this.blocks.push({
+                col: c,
+                row: r,
+                color,
+                delay,
+                duration,
+                startY: -2.5 - Math.random() * 3
+              });
+            }
+          }
+        }
+      }
+
+      resize() {
+        const parent = this.canvas.parentElement;
+        if (!parent) return;
+        const rect = parent.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cssW = Math.max(220, Math.floor(rect.width));
+        const blockSize = Math.floor(cssW / this.cols);
+        const drawW = blockSize * this.cols;
+        const drawH = blockSize * this.rows;
+
+        this.blockSize = blockSize;
+        this.canvas.style.width = drawW + 'px';
+        this.canvas.style.height = drawH + 'px';
+        this.canvas.width = drawW * dpr;
+        this.canvas.height = drawH * dpr;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      drawBeveledBlock(x, y, size, color) {
+        const ctx = this.ctx;
+        const gap = size >= 10 ? 0.8 : 0.4;
+        const bx = x + gap / 2;
+        const by = y + gap / 2;
+        const bs = size - gap;
+
+        ctx.fillStyle = color;
+        ctx.fillRect(bx, by, bs, bs);
+
+        // Top-Left Highlight
+        const bevel = Math.max(1.5, bs * 0.18);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
+        ctx.fillRect(bx, by, bs, bevel);
+        ctx.fillRect(bx, by, bevel, bs);
+
+        // Bottom-Right Shadow
+        ctx.fillStyle = 'rgba(44, 74, 82, 0.18)';
+        ctx.fillRect(bx, by + bs - bevel, bs, bevel);
+        ctx.fillRect(bx + bs - bevel, by, bevel, bs);
+      }
+
+      spawnPetals() {
+        const colors = ['#A9DEF9', '#B7E4C7', '#FF9EBB', '#FFF3B0', '#FFFFFF'];
+        this.petals = Array.from({ length: 16 }, () => ({
+          x: Math.random() * this.cols * this.blockSize,
+          y: -10 - Math.random() * 120,
+          size: 4 + Math.random() * 3.5,
+          speedY: 0.45 + Math.random() * 0.65,
+          sway: Math.random() * Math.PI * 2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+      }
+
+      start() {
+        this.stop();
+        this.finished = false;
+        this.startTime = performance.now();
+        if (this.celebrate) this.spawnPetals();
+
+        const loop = (now) => {
+          const elapsed = now - this.startTime;
+          const ctx = this.ctx;
+          const w = this.cols * this.blockSize;
+          const h = this.rows * this.blockSize;
+
+          ctx.clearRect(0, 0, w, h);
+
+          // Subtle Tetris board grid
+          ctx.strokeStyle = 'rgba(116, 185, 206, 0.09)';
+          ctx.lineWidth = 1;
+          for (let c = 0; c <= this.cols; c++) {
+            ctx.beginPath();
+            ctx.moveTo(c * this.blockSize, 0);
+            ctx.lineTo(c * this.blockSize, h);
+            ctx.stroke();
+          }
+          for (let r = 0; r <= this.rows; r++) {
+            ctx.beginPath();
+            ctx.moveTo(0, r * this.blockSize);
+            ctx.lineTo(w, r * this.blockSize);
+            ctx.stroke();
+          }
+
+          let allLanded = true;
+          for (let i = 0; i < this.blocks.length; i++) {
+            const b = this.blocks[i];
+            if (elapsed < b.delay) {
+              allLanded = false;
+              continue;
+            }
+            const t = Math.min(1, (elapsed - b.delay) / b.duration);
+            if (t < 1) allLanded = false;
+
+            const ease = 1 - Math.pow(1 - t, 3);
+            const curRow = b.startY + (b.row - b.startY) * ease;
+            this.drawBeveledBlock(
+              b.col * this.blockSize,
+              curRow * this.blockSize,
+              this.blockSize,
+              b.color
+            );
+          }
+
+          if (allLanded && !this.finished) {
+            this.finished = true;
+            audio.playLandChime();
+          }
+
+          if (this.celebrate && this.finished) {
+            for (const p of this.petals) {
+              p.y += p.speedY;
+              p.sway += 0.035;
+              const px = p.x + Math.sin(p.sway) * 10;
+              if (p.y > h + 10) {
+                p.y = -10;
+                p.x = Math.random() * w;
+              }
+              this.drawBeveledBlock(px, p.y, p.size, p.color);
+            }
+          }
+
+          if (!this.finished || this.celebrate) {
+            this.rafId = requestAnimationFrame(loop);
+          }
+        };
+
+        this.rafId = requestAnimationFrame(loop);
+      }
+
+      stop() {
+        if (this.rafId) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+      }
+    }
+
+    /* =========================================================================
+       6. SLIDE DEFINITIONS (MINIMALIST — NO EXTRA TITLES OR CAPTIONS)
+       ========================================================================= */
+    const SLIDES = [
+      { gridBuilder: buildSlide1Grid, showMainHeading: true },
+      { gridBuilder: buildSlide2Grid },
+      { isChatSlide: true },
+      { gridBuilder: buildSlide4Grid, dateBadge: '20 November' },
+      { gridBuilder: buildSlide5Grid },
+      { gridBuilder: buildSlide6Grid, dateBadge: '2 Desember' },
+      { isLetterSlide: true },
+      { gridBuilder: buildSlide8Grid, celebrate: true }
+    ];
+
+    /* =========================================================================
+       7. APP STATE & RENDERING
+       ========================================================================= */
+    let currentSlide = 0;
+    let activeAnimator = null;
+
+    const slideStage = document.getElementById('slideStage');
+    const progressDots = document.getElementById('progressDots');
+    const backBtn = document.getElementById('backBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const nextBtnText = document.getElementById('nextBtnText');
+    const nextBtnIcon = document.getElementById('nextBtnIcon');
+    const musicBtn = document.getElementById('musicBtn');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicLabel = document.getElementById('musicLabel');
+    const uploadMp3Btn = document.getElementById('uploadMp3Btn');
+    const mp3Input = document.getElementById('mp3Input');
+
+    function updateMusicUI() {
+      if (audio.isPlaying) {
+        musicLabel.textContent = audio.usingLocalMp3 ? 'MP3' : 'ON';
+        musicIcon.classList.add('music-playing');
+        musicBtn.classList.remove('bg-white/90');
+        musicBtn.classList.add('bg-[#d8f3dc]');
+      } else {
+        musicLabel.textContent = 'OFF';
+        musicIcon.classList.remove('music-playing');
+        musicBtn.classList.remove('bg-[#d8f3dc]');
+        musicBtn.classList.add('bg-white/90');
+      }
+    }
+
+    function renderProgress() {
+      progressDots.innerHTML = '';
+      for (let i = 0; i < SLIDES.length; i++) {
+        const dot = document.createElement('div');
+        const isCurrent = i === currentSlide;
+        const isPast = i < currentSlide;
+        dot.className = `h-2 rounded-full transition-all duration-300 ${
+          isCurrent
+            ? 'w-6 bg-[#5da9c4]'
+            : isPast
+            ? 'w-2 bg-[#95d5b2]'
+            : 'w-2 bg-[#cce3de]'
+        }`;
+        progressDots.appendChild(dot);
+      }
+
+      backBtn.disabled = currentSlide === 0;
+
+      if (currentSlide === SLIDES.length - 1) {
+        nextBtnText.textContent = 'Replay';
+        nextBtnIcon.textContent = '↺';
+      } else {
+        nextBtnText.textContent = 'Next';
+        nextBtnIcon.textContent = '▶';
+      }
+    }
+
+    function renderSlide() {
+      if (activeAnimator) {
+        activeAnimator.stop();
+        activeAnimator = null;
+      }
+
+      const slide = SLIDES[currentSlide];
+      renderProgress();
+
+      // Slide 3: Clean Pastel Pixel Chat Bubble
+      if (slide.isChatSlide) {
+        slideStage.innerHTML = `
+          <div class="slide-enter flex flex-col items-center justify-center w-full px-2">
+            <div class="relative w-full max-w-[340px]">
+              <div class="pixel-card rounded-3xl rounded-bl-md p-6 bg-white/90 border-[#a9def9] relative">
+                <p class="font-pixel text-[14px] sm:text-[15px] text-[#2c4a52] leading-relaxed text-center">
+                  what may i call you sweetheart?
+                </p>
+                <div class="mt-4 flex items-center justify-end gap-1.5 text-xs text-[#5da9c4]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#95d5b2] animate-pulse"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#a9def9] animate-pulse"></span>
+                  <span class="text-[#ff8fab] text-sm leading-none ml-1">♡</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Slide 7: Scrollable Anniversary Letter (Exact Text, uses "gf" consistently)
+      if (slide.isLetterSlide) {
+        slideStage.innerHTML = `
+          <div class="slide-enter h-full flex flex-col justify-center">
+            <div class="pixel-card rounded-3xl p-5 flex flex-col max-h-full relative overflow-hidden">
+              <div class="letter-scroll overflow-y-auto pr-1.5 space-y-3 text-[13.5px] leading-relaxed text-[#2c4a52] font-semibold">
+                <p class="font-bold text-[#3b7a8c] text-[15px]">Happy 1st anniversary, Kira!</p>
+                <p>I didn’t expect to be this happy reaching our first 365 days together, and I definitely want many more years with you just living life, growing, and doing it all over again as your gf.</p>
+                <p>Thank you for everything you wrote, it really means a lot to me. Thank you for being Kira, and for letting me be myself with you. Being with you taught me how to appreciate things more and showed me that love can actually feel this calm, warm, and safe. From day one until now, you’ve always been my favorite person, and somehow I just keep liking you more every day.</p>
+                <p>I’m really proud of how we made it through this past year together. Every day with you matters to me, and I want to keep sharing our days, figuring things out side by side, and building our own safe space.</p>
+                <p>And please don't ever feel bad about the times we got mad, tired, or when you needed me in the middle of the night. Being there for you or walking you home is never a burden I genuinely want to do it. Loving you is easy, and I’ll keep trying my best to understand you better every day. You’re already amazing just the way you are.</p>
+                <p class="font-bold text-[#3b7a8c] pb-1">Once again, happy 365 days, sayang. Super proud of us, and really glad to be your gf ♡</p>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Visual Tetris Pixel-Art Slides (1, 2, 4, 5, 6, 8)
+      const mainHeadingHtml = slide.showMainHeading
+        ? `<h1 class="font-pixel text-lg sm:text-xl text-[#2c4a52] mb-4 tracking-wide text-center">
+             our 365 days ♡
+           </h1>`
+        : '';
+
+      const dateBadgeHtml = slide.dateBadge
+        ? `<div class="mb-3 inline-flex items-center bg-[#d8f3dc] border-2 border-[#95d5b2] px-4 py-1 rounded-full shadow-sm">
+             <span class="font-pixel text-xs text-[#2c4a52]">${slide.dateBadge}</span>
+           </div>`
+        : '';
+
+      slideStage.innerHTML = `
+        <div class="slide-enter flex flex-col items-center justify-center w-full">
+          ${mainHeadingHtml}
+          ${dateBadgeHtml}
+
+          <div class="pixel-card rounded-3xl p-3 w-full flex flex-col items-center relative">
+            <button
+              id="replayAnimBtn"
+              type="button"
+              title="Ulangi Animasi"
+              class="absolute top-2.5 right-2.5 z-20 bg-[#e6f5ee] hover:bg-[#d8f3dc] text-[#2c4a52] border border-[#b7e4c7] w-8 h-8 rounded-xl flex items-center justify-center text-xs shadow-sm active:scale-95 transition"
+            >
+              ↻
+            </button>
+
+            <div class="w-full flex items-center justify-center relative py-2 min-h-[230px]">
+              <canvas id="pixelCanvas" class="rounded-xl"></canvas>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const canvas = document.getElementById('pixelCanvas');
+      const grid = slide.gridBuilder();
+      activeAnimator = new TetrisCanvasAnimator(canvas, grid, {
+        celebrate: Boolean(slide.celebrate)
+      });
+      activeAnimator.start();
+
+      const replayBtn = document.getElementById('replayAnimBtn');
+      if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+          audio.playClickChime();
+          activeAnimator.start();
+        });
+      }
+    }
+
+    /* =========================================================================
+       8. EVENT LISTENERS & BACKGROUND FLOATING HEARTS
+       ========================================================================= */
+    backBtn.addEventListener('click', () => {
+      audio.tryAutoStart();
+      audio.playClickChime();
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlide();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      audio.tryAutoStart();
+      audio.playClickChime();
+      if (currentSlide < SLIDES.length - 1) {
+        currentSlide++;
+      } else {
+        currentSlide = 0;
+      }
+      renderSlide();
+    });
+
+    musicBtn.addEventListener('click', () => {
+      audio.hasAutoStarted = true;
+      audio.toggle();
+    });
+
+    uploadMp3Btn.addEventListener('click', () => {
+      mp3Input.click();
+    });
+
+    mp3Input.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) audio.loadLocalFile(file);
+    });
+
+    window.addEventListener('resize', () => {
+      if (activeAnimator) {
+        activeAnimator.resize();
+        activeAnimator.start();
+      }
+    });
+
+    function initFloatingHearts() {
+      const container = document.getElementById('bgHearts');
+      const colors = ['#95d5b2', '#a9def9', '#b7e4c7', '#8ecae6'];
+      for (let i = 0; i < 10; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-heart font-pixel';
+        el.textContent = '♡';
+        el.style.left = `${6 + Math.random() * 88}%`;
+        el.style.fontSize = `${12 + Math.random() * 10}px`;
+        el.style.color = colors[i % colors.length];
+        el.style.animationDuration = `${8 + Math.random() * 8}s`;
+        el.style.animationDelay = `${Math.random() * 8}s`;
+        container.appendChild(el);
+      }
+    }
+
+    initFloatingHearts();
+    renderSlide();
+  </script>
+</body>
+</html>
